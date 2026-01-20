@@ -1,0 +1,45 @@
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Logs ===
+*.log
+
+# === Environment files ===
+.env
+.env.*
+!.env.example
+
+# === PHP / Laravel ===
+/vendor
+/auth.json
+.phpunit.result.cache
+/.phpunit.cache
+
+# === Laravel storage (generated) ===
+/storage/app/*
+!/storage/app/public
+/storage/framework/*
+/storage/logs/*
+/storage/*.key
+
+# === Public assets ===
+/public/build
+/public/hot
+/public/storage
+
+# === Node ===
+/node_modules
+
+# === IDE / Editor ===
+/.idea
+/.vscode
+/.fleet
+/.zed
+
+# === Tools ===
+.phpactor.json
+
+# === Laravel Homestead ===
+Homestead.json
+Homestead.yaml
