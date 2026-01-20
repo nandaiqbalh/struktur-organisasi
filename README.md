@@ -111,7 +111,7 @@ DB_PASSWORD=root
 Jalankan semua service menggunakan Docker Compose:
 
 ```bash
-USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose up -d --build
+docker compose up -d --build
 ```
 
 Perintah ini akan:
@@ -157,7 +157,7 @@ Buka browser dan akses: http://localhost:8000
 
 ### Docker Commands
 
-- Start containers: `USER_ID=$(id -u) GROUP_ID=$(id -g) docker compose up -d`
+- Start containers: `docker compose up -d`
 - Stop containers: `docker compose down`
 - View logs: `docker compose logs -f`
 - Enter app container: `docker compose exec app bash`
