@@ -37,6 +37,11 @@ class RoleController extends Controller
         return view('admin.roles.show', compact('role'));
     }
 
+    public function edit(Role $role)
+    {
+        return view('admin.roles.edit', compact('role'));
+    }
+
     public function update(Request $request, Role $role)
     {
         $request->validate([
