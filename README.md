@@ -153,6 +153,215 @@ Buka browser dan akses: http://localhost:8000
 - **Admin**: admin@example.com / password123
 - **User**: user@example.com / password123
 
+## Alternative Setup: Running Without Docker (Windows)
+
+Jika Anda tidak ingin menggunakan Docker, terutama di Windows, Anda dapat menjalankan aplikasi ini secara langsung menggunakan XAMPP dan Node.js.
+
+### 1️⃣ Install Tools di Windows
+
+#### XAMPP (PHP + MySQL + Apache)
+- Download: https://www.apachefriends.org/index.html
+- Install dan pastikan menggunakan PHP 8.3+
+- Buka XAMPP Control Panel → start Apache dan MySQL
+- Test dengan membuka http://localhost
+
+#### Composer (PHP Dependencies)
+- Download: https://getcomposer.org/download
+- Install untuk Windows
+- Test dengan command: `composer -V`
+
+#### Node.js 20+ (untuk Vite/Frontend)
+- Download: https://nodejs.org
+- Install versi LTS terbaru
+- Test dengan command: 
+  ```bash
+  node -v
+  npm -v
+  ```
+
+#### Git (untuk Clone Repository)
+- Download: https://git-scm.com/download/win
+- Test dengan command: `git --version`
+
+### 2️⃣ Clone Project dan Setup
+
+Buka terminal (Git Bash atau Command Prompt):
+
+```bash
+# Clone repository
+git clone <repository-url> struktur-organisasi
+cd struktur-organisasi/src
+```
+
+### 3️⃣ Setup Laravel Backend
+
+#### Install PHP Dependencies
+```bash
+composer install
+```
+
+#### Setup Environment File
+```bash
+# Windows Command Prompt
+copy .env.example .env
+
+# Git Bash
+cp .env.example .env
+```
+
+#### Konfigurasi Database
+Edit file `.env` dan sesuaikan untuk MySQL XAMPP:
+
+```env
+APP_NAME="Laravel Auth"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=laravel
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+#### Buat Database
+1. Buka phpMyAdmin: http://localhost/phpmyadmin
+2. Buat database baru dengan nama `laravel`
+
+#### Setup Laravel
+```bash
+# Generate application key
+php artisan key:generate
+
+# Run migrations
+php artisan migrate
+
+# Run seeders untuk data default
+php artisan db:seed
+```
+
+### 4️⃣ Setup Frontend (Vite/Node.js)
+
+#### Install Node Dependencies
+```bash
+npm install
+```
+
+**Jika ada error PowerShell di Windows:**
+Buka PowerShell sebagai Administrator dan jalankan:
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+```
+Lalu ulang `npm install`.
+
+### 5️⃣ Jalankan Aplikasi
+
+#### Start Laravel Backend
+Buka terminal dan jalankan:
+```bash
+php artisan serve --host=127.0.0.1 --port=8000
+```
+Laravel akan jalan di: http://127.0.0.1:8000
+
+#### Start Vite Frontend (Terminal Baru)
+```bash
+npm run dev
+```
+Vite development server akan jalan di: http://localhost:5173
+
+### 6️⃣ Access Aplikasi
+
+- **Aplikasi**: http://127.0.0.1:8000
+- **Vite Dev Server**: http://localhost:5173 (untuk asset development)
+
+**Login Credentials:**
+- **Admin**: admin@example.com / password123
+- **User**: user@example.com / password123
+
+### 7️⃣ Commands untuk Development (Non-Docker)
+
+#### Laravel Commands
+```bash
+# Run migrations
+php artisan migrate
+
+# Run seeders
+php artisan db:seed
+
+# Create controller
+php artisan make:controller NamaController
+
+# Create model
+php artisan make:model NamaModel
+
+# Run tests
+php artisan test
+
+# Clear cache
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+```
+
+#### Frontend Commands
+```bash
+# Development server (watch mode)
+npm run dev
+
+# Build for production
+npm run build
+
+# Preview production build
+npm run preview
+```
+
+### 8️⃣ Tips untuk Windows Development
+
+1. **Git Configuration**: Set line endings untuk kompatibilitas:
+   ```bash
+   git config --global core.autocrlf false
+   ```
+
+2. **VS Code**: Gunakan LF line endings untuk file .php dan .js
+
+3. **Terminal**: Gunakan Git Bash untuk command yang lebih mirip Linux
+
+4. **XAMPP Ports**: Pastikan port 80 (Apache) dan 3306 (MySQL) tidak bentrok
+
+5. **Firewall**: Allow PHP dan Node.js di Windows Firewall jika diminta
+
+### 9️⃣ Troubleshooting Windows
+
+#### PHP Extension Errors
+Jika ada error PHP extension, edit file `php.ini` di XAMPP dan pastikan enabled:
+```ini
+extension=pdo_mysql
+extension=mbstring
+extension=openssl
+extension=fileinfo
+extension=curl
+```
+
+#### Port Conflicts
+Jika port 8000 atau 3306 sudah digunakan:
+```bash
+# Laravel di port lain
+php artisan serve --port=8001
+
+# Atau ubah MySQL port di XAMPP config
+```
+
+#### Permission Issues
+Pastikan folder writable:
+```bash
+# Di Command Prompt sebagai Administrator
+icacls storage /grant Users:F /T
+icacls bootstrap\cache /grant Users:F /T
+```
+
 ## Available Commands
 
 ### Docker Commands
