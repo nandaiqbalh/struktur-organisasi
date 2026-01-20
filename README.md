@@ -120,7 +120,17 @@ Perintah ini akan:
 - Menjalankan container MySQL (database)
 - Menjalankan container Node.js untuk development frontend
 
-### 4. Setup Database & Default Users
+### 4. Generate Application Key
+
+Setelah container berjalan, generate application key:
+
+```bash
+docker compose exec app php artisan key:generate
+```
+
+Ini akan membuat APP_KEY di file .env.
+
+### 5. Setup Database & Default Users
 
 Setelah container berjalan, jalankan migration dan seeder:
 
@@ -135,7 +145,7 @@ Ini akan membuat:
 - User admin default: `admin@example.com` / `password123`
 - User demo: `user@example.com` / `password123`
 
-### 5. Access Application
+### 6. Access Application
 
 Buka browser dan akses: http://localhost:8000
 
