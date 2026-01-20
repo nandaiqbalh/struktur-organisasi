@@ -28,6 +28,9 @@
                     <a href="{{ route('admin.users.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.users*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
                         Users
                     </a>
+                    <a href="{{ route('admin.roles.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.roles*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
+                        Roles
+                    </a>
                 </nav>
             </div>
 
