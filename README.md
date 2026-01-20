@@ -84,7 +84,7 @@ Sebelum menjalankan proyek ini, pastikan Anda telah menginstall:
 
 ```bash
 git clone <repository-url>
-cd laravel-auth
+cd struktur-organisasi
 ```
 
 ### 2. Setup Environment
