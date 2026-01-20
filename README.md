@@ -33,7 +33,7 @@ Dengan setup ini, Anda dapat langsung mulai coding fitur bisnis tanpa perlu setu
 - **PHP**: 8.3.30
 - **Database**: MySQL 8.0
 - **Web Server**: Nginx
-- **Frontend Build Tool**: Vite (Node.js 20)
+- **Frontend Build Tool**: Vite (sudah built-in dalam Laravel Breeze)
 - **Containerization**: Docker & Docker Compose
 - **Package Manager**: Composer (PHP), npm (Node.js)
 - **Frontend Framework**: Alpine.js untuk interaktivitas
@@ -178,6 +178,7 @@ Jika Anda tidak ingin menggunakan Docker, terutama di Windows, Anda dapat menjal
   node -v
   npm -v
   ```
+- **Catatan**: Vite sudah termasuk dalam Laravel Breeze setup, jadi tidak perlu download Vite terpisah. Vite akan terinstall otomatis saat menjalankan `npm install`.
 
 #### Git (untuk Clone Repository)
 - Download: https://git-scm.com/download/win
@@ -249,6 +250,13 @@ php artisan db:seed
 ```bash
 npm install
 ```
+
+**Yang akan terinstall otomatis:**
+- **Vite** (build tool modern untuk Laravel)
+- **Tailwind CSS** (styling framework)
+- **Alpine.js** (frontend framework)
+- **Laravel Vite Plugin** (integrasi Laravel dengan Vite)
+- Dan dependencies lainnya
 
 **Jika ada error PowerShell di Windows:**
 Buka PowerShell sebagai Administrator dan jalankan:
@@ -334,6 +342,9 @@ npm run preview
 5. **Firewall**: Allow PHP dan Node.js di Windows Firewall jika diminta
 
 ### 9️⃣ Troubleshooting Windows
+
+#### Vite Already Included
+**Tidak perlu download Vite terpisah!** Vite sudah built-in dalam Laravel Breeze dan akan terinstall otomatis saat `npm install`.
 
 #### PHP Extension Errors
 Jika ada error PHP extension, edit file `php.ini` di XAMPP dan pastikan enabled:
