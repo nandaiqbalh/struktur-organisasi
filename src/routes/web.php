@@ -37,18 +37,10 @@ Route::prefix('admin')->middleware(['auth', 'role:Administrator'])->name('admin.
     Route::resource('roles', RoleController::class);
     Route::resource('organizations', OrganizationController::class);
     Route::resource('organization-units', OrganizationUnitController::class);
+
+    Route::resource('students', StudentController::class);
+    Route::resource('positions', PositionController::class);
+
 });
-Route::prefix('admin')
-    ->middleware(['auth', 'role:Administrator'])
-    ->name('admin.')
-    ->group(function () {
-
-        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-
-        Route::resource('users', UserController::class);
-        Route::resource('roles', RoleController::class);
-        Route::resource('students', StudentController::class);
-        Route::resource('positions', PositionController::class);
-    });
 
 require __DIR__ . '/auth.php';
