@@ -161,7 +161,6 @@ Jika Anda tidak ingin menggunakan Docker, terutama di Windows, Anda dapat menjal
 
 #### XAMPP (PHP + MySQL + Apache)
 - Download: https://www.apachefriends.org/index.html
-- Install dan pastikan menggunakan PHP 8.3+
 - Buka XAMPP Control Panel → start Apache dan MySQL
 - Test dengan membuka http://localhost
 
