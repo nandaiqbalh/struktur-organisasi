@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoleController;
+use App\Http\Controllers\Admin\StudentController;
+use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -15,9 +17,11 @@ Route::get('/', function () {
 
 Route::get('/dashboard', function () {
     $user = auth()->user();
+
     if ($user->hasRole('Administrator')) {
         return redirect()->route('admin.dashboard');
     }
+
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
@@ -34,5 +38,17 @@ Route::prefix('admin')->middleware(['auth', 'role:Administrator'])->name('admin.
     Route::resource('organizations', OrganizationController::class);
     Route::resource('organization-units', OrganizationUnitController::class);
 });
+Route::prefix('admin')
+    ->middleware(['auth', 'role:Administrator'])
+    ->name('admin.')
+    ->group(function () {
 
-require __DIR__.'/auth.php';
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
+
+        Route::resource('users', UserController::class);
+        Route::resource('roles', RoleController::class);
+        Route::resource('students', StudentController::class);
+        Route::resource('positions', PositionController::class);
+    });
+
+require __DIR__ . '/auth.php';
