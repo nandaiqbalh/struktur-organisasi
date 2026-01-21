@@ -31,6 +31,11 @@
                     <a href="{{ route('admin.roles.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.roles*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
                         Roles
                     </a>
+                    <a href="{{ route('admin.organizations.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.organizations*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
+                        Organization
+                    </a>
+                    <a href="{{ route('admin.organization-units.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.organization-units*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
+                        Organization Unit
                     <a href="{{ route('admin.students.index') }}" class="block py-2 px-6 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 {{ request()->routeIs('admin.students*') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
                         Students
                     </a>
