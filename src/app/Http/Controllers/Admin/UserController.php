@@ -3,78 +3,58 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Models\Role;
-use App\Models\User;
+use App\Models\Position;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rules;
 
-class UserController extends Controller
+class PositionController extends Controller
 {
     public function index()
     {
-        $users = User::with('role')->paginate(10);
-        return view('admin.users.index', compact('users'));
+        $positions = Position::all();
+        return view('admin.positions.index', compact('positions'));
     }
 
     public function create()
     {
-        $roles = Role::all();
-        return view('admin.users.create', compact('roles'));
+        return view('admin.positions.create');
     }
 
     public function store(Request $request)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
-            'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'role_id' => ['required', 'exists:roles,id'],
+            'name' => 'required',
+            'type' => 'required',
         ]);
 
-        User::create([
-            'name' => $request->name,
-            'email' => $request->email,
-            'password' => Hash::make($request->password),
-            'role_id' => $request->role_id,
-        ]);
+        Position::create($request->all());
 
-        return redirect()->route('admin.users.index')->with('success', 'User created successfully.');
+        return redirect()->route('admin.positions.index')
+            ->with('success', 'Position berhasil ditambahkan');
     }
 
-    public function edit(User $user)
+    public function edit(Position $position)
     {
-        $roles = Role::all();
-        return view('admin.users.edit', compact('user', 'roles'));
+        return view('admin.positions.edit', compact('position'));
     }
 
-    public function update(Request $request, User $user)
+    public function update(Request $request, Position $position)
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class.',email,'.$user->id],
-            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
-            'role_id' => ['required', 'exists:roles,id'],
+            'name' => 'required',
+            'type' => 'required',
         ]);
 
-        $updateData = [
-            'name' => $request->name,
-            'email' => $request->email,
-            'role_id' => $request->role_id,
-        ];
+        $position->update($request->all());
 
-        if ($request->filled('password')) {
-            $updateData['password'] = Hash::make($request->password);
-        }
-
-        $user->update($updateData);
-
-        return redirect()->route('admin.users.index')->with('success', 'User updated successfully.');
+        return redirect()->route('admin.positions.index')
+            ->with('success', 'Position berhasil diupdate');
     }
 
-    public function destroy(User $user)
+    public function destroy(Position $position)
     {
-        $user->delete();
-        return redirect()->route('admin.users.index')->with('success', 'User deleted successfully.');
+        $position->delete();
+
+        return redirect()->route('admin.positions.index')
+            ->with('success', 'Position berhasil dihapus');
     }
 }
