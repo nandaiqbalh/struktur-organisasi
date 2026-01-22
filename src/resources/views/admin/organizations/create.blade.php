@@ -20,6 +20,7 @@
                                    name="name"
                                    id="name"
                                    value="{{ old('name') }}"
+                                   placeholder="Please enter name, example 'Himaskom'"
                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
                                    required>
 
@@ -39,6 +40,7 @@
                                    name="code"
                                    id="code"
                                    value="{{ old('code') }}"
+                                   placeholder="Please enter code, example '123'"
                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
                                    required>
 
