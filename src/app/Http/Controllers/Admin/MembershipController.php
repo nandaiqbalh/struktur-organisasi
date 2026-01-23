@@ -31,14 +31,12 @@ class MembershipController extends Controller
      */
     public function create(Request $request)
     {
-        // 🔥 ORGANIZATION
         $organizations = Organization::all();
         $selectedOrganizationId = $request->organization_id;
 
-        // 🔥 STUDENT (ANTI DOBEL)
+        // student yang belum punya membership
         $students = Student::whereDoesntHave('membership')->get();
 
-        // 🔥 UNIT TERGANTUNG ORGANIZATION
         $organizationUnits = collect();
         if ($selectedOrganizationId) {
             $organizationUnits = OrganizationUnit::where(
@@ -67,7 +65,7 @@ class MembershipController extends Controller
             'student_id' => 'required|exists:students,id|unique:memberships,student_id',
             'organization_unit_id' => 'required|exists:organization_units,id',
             'position_id' => 'required|exists:positions,id',
-            'is_active' => 'boolean',
+            'is_active' => 'required|boolean',
             'notes' => 'nullable|string'
         ]);
 
@@ -75,7 +73,7 @@ class MembershipController extends Controller
             'student_id' => $request->student_id,
             'organization_unit_id' => $request->organization_unit_id,
             'position_id' => $request->position_id,
-            'is_active' => $request->is_active ?? true,
+            'is_active' => $request->boolean('is_active'), // 🔥 FIX
             'notes' => $request->notes,
         ]);
 
@@ -90,11 +88,12 @@ class MembershipController extends Controller
     public function edit(Request $request, Membership $membership)
     {
         $organizations = Organization::all();
+
         $selectedOrganizationId =
             $request->organization_id ??
             $membership->organizationUnit->organization_id;
 
-        // 🔥 STUDENT: yg dipakai + yg belum punya membership
+        // student yg dipakai + yg belum punya membership
         $students = Student::whereDoesntHave('membership')
             ->orWhere('id', $membership->student_id)
             ->get();
@@ -125,7 +124,7 @@ class MembershipController extends Controller
             'student_id' => 'required|exists:students,id|unique:memberships,student_id,' . $membership->id,
             'organization_unit_id' => 'required|exists:organization_units,id',
             'position_id' => 'required|exists:positions,id',
-            'is_active' => 'boolean',
+            'is_active' => 'required|boolean',
             'notes' => 'nullable|string'
         ]);
 
@@ -133,7 +132,7 @@ class MembershipController extends Controller
             'student_id' => $request->student_id,
             'organization_unit_id' => $request->organization_unit_id,
             'position_id' => $request->position_id,
-            'is_active' => $request->is_active ?? true,
+            'is_active' => $request->boolean('is_active'), // 🔥 FIX UTAMA
             'notes' => $request->notes,
         ]);
 

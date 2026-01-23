@@ -13,6 +13,12 @@ class Membership extends Model
         'student_id',
         'organization_unit_id',
         'position_id',
+        'is_active', // 🔥 WAJIB
+        'notes',     // (opsional tapi aman)
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean', // 🔥 BIAR 0/1 JADI false/true
     ];
 
     public function student()
