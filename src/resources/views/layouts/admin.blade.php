@@ -97,6 +97,20 @@
         Membership
     </a>
 
+    <a href="{{ route('admin.organization-structure.index') }}"
+    class="flex items-center gap-3 py-2 px-6 text-gray-700 dark:text-gray-300
+    hover:bg-gray-100 dark:hover:bg-gray-700
+    {{ request()->routeIs('admin.organization-structure') ? 'bg-gray-200 dark:bg-gray-600' : '' }}">
+
+        <!-- Icon: Structure / Hierarchy -->
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M4 3h6v4H4V3zm10 0h6v4h-6V3zM9 10h6v4H9v-4zM4 17h6v4H4v-4zm10 0h6v4h-6v-4z"/>
+        </svg>
+
+        Struktur Organisasi
+    </a>
+
+
     <!-- System -->
     <div class="mt-4 px-6 text-xs uppercase tracking-wider text-gray-500">
         System

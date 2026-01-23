@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\PositionController;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\Admin\OrganizationUnitController;
+use App\Http\Controllers\Admin\OrganizationStructureController;
 use App\Http\Controllers\Admin\MembershipController; // ✅ TAMBAHAN WAJIB
 
 Route::get('/', function () {
@@ -47,6 +48,7 @@ Route::prefix('admin')
 
         Route::resource('organizations', OrganizationController::class);
         Route::resource('organization-units', OrganizationUnitController::class);
+        Route::get('/organization-structure', [OrganizationStructureController::class, 'index'])->name('organization-structure.index');
 
         Route::resource('students', StudentController::class);
         Route::resource('positions', PositionController::class);
