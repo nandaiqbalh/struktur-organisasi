@@ -13,4 +13,10 @@ class Student extends Model
         'nim',
         'name'
     ];
+
+    // 🔥 WAJIB ADA
+    public function membership()
+    {
+        return $this->hasOne(Membership::class);
+    }
 }
