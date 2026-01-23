@@ -45,6 +45,17 @@ class OrganizationUnit extends Model
         return $this->hasMany(OrganizationUnit::class, 'parent_id')->with('children');
     }
 
+    public function memberships(): HasMany
+    {
+        return $this->hasMany(Membership::class);
+    }
+
+    public function childrenRecursive()
+{
+    return $this->children()->with('childrenRecursive', 'memberships.student', 'memberships.position');
+}
+
+
     /**
      * Scope untuk memfilter unit berdasarkan organisasi.
      * 

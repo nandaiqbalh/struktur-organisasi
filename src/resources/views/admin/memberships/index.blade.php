@@ -21,92 +21,99 @@
                                 $refs.deleteForm.submit();
                             }
                         "
+                        class="relative"
                     >
 
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full table-auto border border-gray-200 dark:border-gray-700">
-                                <thead>
-                                    <tr class="bg-gray-100 dark:bg-gray-800">
-                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Student
-                                        </th>
-                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Organization Unit
-                                        </th>
-                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Position
-                                        </th>
-                                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">
-                                            Status
-                                        </th>
-                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">
-                                            Notes
-                                        </th>
-                                        <th class="px-4 py-3 text-center text-xs font-medium text-gray-500 uppercase">
-                                            Actions
-                                        </th>
+                        <table class="min-w-full table-auto">
+                            <thead>
+                                <tr class="bg-gray-50 dark:bg-gray-700">
+                                    <th class="px-4 py-2 text-left">Student</th>
+                                    <th class="px-4 py-2 text-left">Organization Unit</th>
+                                    <th class="px-4 py-2 text-left">Position</th>
+                                    <th class="px-4 py-2 text-center">Status</th>
+                                    <th class="px-4 py-2 text-left">Notes</th>
+                                    <th class="px-4 py-2 text-left">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                @forelse ($memberships as $membership)
+                                    <tr class="border-t dark:border-gray-700">
+                                        <td class="px-4 py-2">
+                                            {{ $membership->student->name }}
+                                        </td>
+
+                                        <td class="px-4 py-2">
+                                            {{ $membership->organizationUnit->name }}
+                                        </td>
+
+                                        <td class="px-4 py-2">
+                                            {{ $membership->position->name }}
+                                        </td>
+
+                                        <td class="px-4 py-2 text-center">
+                                            @if ($membership->is_active)
+                                                <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-700">
+                                                    Active
+                                                </span>
+                                            @else
+                                                <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700">
+                                                    Inactive
+                                                </span>
+                                            @endif
+                                        </td>
+
+                                        <td class="px-4 py-2">
+                                            {{ $membership->notes ?? '-' }}
+                                        </td>
+
+                                        {{-- ✅ ICON SAMA DENGAN STUDENT --}}
+                                        <td class="px-4 py-2 flex items-center gap-3">
+                                            <!-- Edit -->
+                                            <a
+                                                href="{{ route('admin.memberships.edit', $membership) }}"
+                                                class="text-blue-600 hover:text-blue-900"
+                                            >
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5
+                                                        m-1.414-9.414a2 2 0 112.828 2.828
+                                                        L11.828 15H9v-2.828l8.586-8.586z" />
+                                                </svg>
+                                            </a>
+
+                                            <!-- Delete -->
+                                            <button
+                                                type="button"
+                                                x-on:click="
+                                                    membershipToDelete = {{ $membership->id }};
+                                                    $dispatch('delete-membership')
+                                                "
+                                                class="text-red-600 hover:text-red-900"
+                                            >
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                                        d="M19 7l-.867 12.142A2 2 0 0116.138 21
+                                                        H7.862a2 2 0 01-1.995-1.858L5 7
+                                                        m5 4v6m4-6v6
+                                                        m1-10V4a1 1 0 00-1-1h-4
+                                                        a1 1 0 00-1 1v3M4 7h16" />
+                                                </svg>
+                                            </button>
+                                        </td>
                                     </tr>
-                                </thead>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="px-4 py-4 text-center text-gray-500">
+                                            No memberships found.
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
 
-                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                    @forelse ($memberships as $membership)
-                                        <tr>
-                                            <td class="px-4 py-3 text-gray-800 dark:text-gray-200">
-                                                {{ $membership->student->name }}
-                                            </td>
-
-                                            <td class="px-4 py-3 text-gray-800 dark:text-gray-200">
-                                                {{ $membership->organizationUnit->name }}
-                                            </td>
-
-                                            <td class="px-4 py-3 text-gray-800 dark:text-gray-200">
-                                                {{ $membership->position->name }}
-                                            </td>
-
-                                            <td class="px-4 py-3 text-center">
-                                                @if ($membership->is_active)
-                                                    <span class="px-2 py-1 text-xs rounded bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
-                                                        Active
-                                                    </span>
-                                                @else
-                                                    <span class="px-2 py-1 text-xs rounded bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-400">
-                                                        Inactive
-                                                    </span>
-                                                @endif
-                                            </td>
-
-                                            <td class="px-4 py-3 text-gray-600 dark:text-gray-400">
-                                                {{ $membership->notes ?? '-' }}
-                                            </td>
-
-                                            <td class="px-4 py-3 text-center space-x-2">
-                                                <a href="{{ route('admin.memberships.edit', $membership->id) }}"
-                                                   class="text-indigo-600 hover:underline text-sm">
-                                                    Edit
-                                                </a>
-
-                                                <button
-                                                    @click="membershipToDelete = {{ $membership->id }}"
-                                                    class="text-red-600 hover:underline text-sm"
-                                                >
-                                                    Delete
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                        <tr>
-                                            <td colspan="6"
-                                                class="px-4 py-6 text-center text-gray-500 dark:text-gray-400">
-                                                No memberships found
-                                            </td>
-                                        </tr>
-                                    @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-
-                        {{-- Hidden delete form --}}
-                        <form x-ref="deleteForm" method="POST" class="hidden">
+                        <!-- Hidden delete form -->
+                        <form x-ref="deleteForm" method="POST" style="display: none;">
                             @csrf
                             @method('DELETE')
                         </form>
@@ -117,6 +124,7 @@
         </div>
     </div>
 
+    <!-- Confirm Dialog -->
     <x-confirm-dialog
         id="delete-membership"
         title="Delete Membership"
