@@ -8,24 +8,6 @@
                     <form method="POST" action="{{ route('admin.students.store') }}">
                         @csrf
 
-                        <!-- NIM -->
-                        <div class="mb-4">
-                            <label for="nim" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
-                                NIM
-                            </label>
-                            <input
-                                type="text"
-                                name="nim"
-                                id="nim"
-                                value="{{ old('nim') }}"
-                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-                                required
-                            >
-                            @error('nim')
-                                <span class="text-red-500 text-sm">{{ $message }}</span>
-                            @enderror
-                        </div>
-
                         <!-- Name -->
                         <div class="mb-4">
                             <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
@@ -36,10 +18,30 @@
                                 name="name"
                                 id="name"
                                 value="{{ old('name') }}"
-                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                                placeholder="Please enter name, example “Jokswo”"
+                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm placeholder-gray-400"
                                 required
                             >
                             @error('name')
+                                <span class="text-red-500 text-sm">{{ $message }}</span>
+                            @enderror
+                        </div>
+
+                        <!-- NIM -->
+                        <div class="mb-4">
+                            <label for="nim" class="block text-sm font-medium text-gray-700 dark:text-gray-300">
+                                NIM
+                            </label>
+                            <input
+                                type="text"
+                                name="nim"
+                                id="nim"
+                                value="{{ old('nim') }}"
+                                placeholder="Please enter NIM, example “21120120130109”"
+                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm placeholder-gray-400"
+                                required
+                            >
+                            @error('nim')
                                 <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                         </div>
@@ -64,3 +66,4 @@
         </div>
     </div>
 </x-admin-layout>
+

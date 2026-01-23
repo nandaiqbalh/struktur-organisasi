@@ -1,15 +1,18 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
+
+use App\Http\Controllers\AdminController;
+use App\Http\Controllers\ProfileController;
+
+// Admin Controllers
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\RoleController;
 use App\Http\Controllers\Admin\StudentController;
 use App\Http\Controllers\Admin\PositionController;
-use App\Http\Controllers\AdminController;
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\OrganizationController;
 use App\Http\Controllers\Admin\OrganizationUnitController;
-
+use App\Http\Controllers\Admin\MembershipController; // ✅ TAMBAHAN WAJIB
 
 Route::get('/', function () {
     return view('welcome');
@@ -31,16 +34,25 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::prefix('admin')->middleware(['auth', 'role:Administrator'])->name('admin.')->group(function () {
-    Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('dashboard');
-    Route::resource('users', UserController::class);
-    Route::resource('roles', RoleController::class);
-    Route::resource('organizations', OrganizationController::class);
-    Route::resource('organization-units', OrganizationUnitController::class);
+Route::prefix('admin')
+    ->middleware(['auth', 'role:Administrator'])
+    ->name('admin.')
+    ->group(function () {
 
-    Route::resource('students', StudentController::class);
-    Route::resource('positions', PositionController::class);
+        Route::get('/dashboard', [AdminController::class, 'dashboard'])
+            ->name('dashboard');
 
-});
+        Route::resource('users', UserController::class);
+        Route::resource('roles', RoleController::class);
+
+        Route::resource('organizations', OrganizationController::class);
+        Route::resource('organization-units', OrganizationUnitController::class);
+
+        Route::resource('students', StudentController::class);
+        Route::resource('positions', PositionController::class);
+
+        // 🔥 CRUD Membership
+        Route::resource('memberships', MembershipController::class);
+    });
 
 require __DIR__ . '/auth.php';

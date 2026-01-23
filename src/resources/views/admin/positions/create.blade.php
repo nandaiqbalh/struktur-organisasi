@@ -14,46 +14,38 @@
                                 class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Name
                             </label>
-                            <input type="text"
-                                   name="name"
-                                   id="name"
-                                   value="{{ old('name') }}"
-                                   class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-                                   required>
+                            <input
+                                type="text"
+                                name="name"
+                                id="name"
+                                value="{{ old('name') }}"
+                                placeholder="Please enter position name, example “Ketua”"
+                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm placeholder-gray-400"
+                                required>
                             @error('name')
                                 <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                         </div>
 
-                        {{-- Type (Dropdown) --}}
+                        {{-- Type --}}
                         <div class="mb-4">
                             <label for="type"
                                 class="block text-sm font-medium text-gray-700 dark:text-gray-300">
                                 Type
                             </label>
-
-                            <select name="type"
-                                    id="type"
-                                    class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
-                                    required>
-                                <option value="">-- Select Type --</option>
-                                <option value="Leader" {{ old('type') == 'Leader' ? 'selected' : '' }}>
-                                    Leader
-                                </option>
-                                <option value="Member" {{ old('type') == 'Member' ? 'selected' : '' }}>
-                                    Member
-                                </option>
-                                <option value="Internship" {{ old('type') == 'Internship' ? 'selected' : '' }}>
-                                    Internship
-                                </option>
-                            </select>
-
+                            <input
+                                type="text"
+                                name="type"
+                                id="type"
+                                value="{{ old('type') }}"
+                                placeholder="Please enter type, example “leader”"
+                                class="mt-1 block w-full border-gray-300 rounded-md shadow-sm placeholder-gray-400"
+                                required>
                             @error('type')
                                 <span class="text-red-500 text-sm">{{ $message }}</span>
                             @enderror
                         </div>
 
-                        {{-- Actions --}}
                         <button type="submit"
                             class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
                             Create Position
@@ -69,3 +61,4 @@
         </div>
     </div>
 </x-admin-layout>
+
